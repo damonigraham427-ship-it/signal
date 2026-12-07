@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCQ — Node Theory</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.q-card { background: #fff; border: 2px solid #cbd5e1; border-top: 6px solid #2563eb; border-radius: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, .15); padding: 1rem 1.1rem; margin: 0.9rem 0; }
+.q-card h2 { font-size: 1.15rem; margin: 0.5rem 0 0.25rem; }
+.q-card .result { font-weight: 700; min-height: 1.5em; }
+.q-card .result:not(:empty) { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.5rem 0.75rem; border-radius: 6px; }
+.q-card .point { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.5rem 0.75rem; border-radius: 6px; }
+.q-card .point[hidden] { display: none; }
+button.choice:disabled { cursor: default; opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">&larr; Signal</a></p>
+<h1>MCQ &mdash; Node Theory</h1>
+<p id="progress">Answered: 0 of 15</p>
+<p class="check-note">Click an answer to judge it in place. The Point for a question appears after you answer that question.</p>
+
+<article class="q-card" data-correct="B">
+<h2>Question 1</h2>
+<p>A user laptop on your node sends a packet out to the WAN. In what order does the traffic pass through the node?</p>
+<button type="button" class="choice" data-letter="A">A. Switch &rarr; TACLANE &rarr; firewall &rarr; router &rarr; WAN</button>
+<button type="button" class="choice" data-letter="B">B. Switch &rarr; router &rarr; firewall &rarr; TACLANE &rarr; WAN</button>
+<button type="button" class="choice" data-letter="C">C. TACLANE &rarr; switch &rarr; router &rarr; firewall &rarr; WAN</button>
+<button type="button" class="choice" data-letter="D">D. Router &rarr; switch &rarr; TACLANE &rarr; firewall &rarr; WAN</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> The packet is switched locally, routed, screened by the firewall while still plaintext, then encrypted last before it leaves.</p>
+</article>
+
+<article class="q-card" data-correct="C">
+<h2>Question 2</h2>
+<p>Your firewall is stateful. A user opens a web session outbound and the server replies. Why does the reply get back in without a separate inbound rule?</p>
+<button type="button" class="choice" data-letter="A">A. Replies are never inspected by the firewall</button>
+<button type="button" class="choice" data-letter="B">B. The inbound port is opened permanently by the first outbound packet</button>
+<button type="button" class="choice" data-letter="C">C. The firewall tracks the session it saw leave, and return traffic that belongs to that session is allowed</button>
+<button type="button" class="choice" data-letter="D">D. The TACLANE decrypts the reply, so the firewall ignores it</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Stateful means the firewall remembers connections it allowed out and matches the replies to them.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 3</h2>
+<p>Your firewall policy ends in a default deny. What does that mean in practice?</p>
+<button type="button" class="choice" data-letter="A">A. Traffic is denied only if it matches a deny rule</button>
+<button type="button" class="choice" data-letter="B">B. Anything not explicitly permitted by a rule above it is dropped</button>
+<button type="button" class="choice" data-letter="C">C. Denied traffic is logged but forwarded anyway</button>
+<button type="button" class="choice" data-letter="D">D. Only encrypted traffic is denied by default</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Default deny flips the logic: the rules are a list of exceptions, and everything else stops at the end.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 4</h2>
+<p>On the KG-175F TACLANE, which side faces your local network and which side faces the WAN?</p>
+<button type="button" class="choice" data-letter="A">A. Plaintext (PT) faces the WAN; ciphertext (CT) faces the local network</button>
+<button type="button" class="choice" data-letter="B">B. Plaintext (PT) faces the local network; ciphertext (CT) faces the WAN</button>
+<button type="button" class="choice" data-letter="C">C. Both sides carry plaintext; encryption happens in the switch</button>
+<button type="button" class="choice" data-letter="D">D. The sides swap depending on traffic direction</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> PT is the red, trusted side toward your enclave; CT is the black side, and only ciphertext crosses the WAN.</p>
+</article>
+
+<article class="q-card" data-correct="C">
+<h2>Question 5</h2>
+<p>The TACLANE runs in tunnel mode. What does the far end actually receive?</p>
+<button type="button" class="choice" data-letter="A">A. The original packet with only its header encrypted</button>
+<button type="button" class="choice" data-letter="B">B. The original packet with a new unencrypted header added by the TACLANE</button>
+<button type="button" class="choice" data-letter="C">C. The entire original packet encrypted inside a new outer packet</button>
+<button type="button" class="choice" data-letter="D">D. A compressed copy of the packet with no encryption</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Tunnel mode wraps the whole original packet, addresses included, inside a new packet between the two TACLANEs.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 6</h2>
+<p>Why are the phones on their own voice VLAN (58) instead of sharing the data VLAN (59)?</p>
+<button type="button" class="choice" data-letter="A">A. Phones cannot use the same switch ports as laptops</button>
+<button type="button" class="choice" data-letter="B">B. A separate VLAN keeps voice traffic apart from data traffic, so each can be managed and prioritized on its own</button>
+<button type="button" class="choice" data-letter="C">C. The TACLANE requires one VLAN per device</button>
+<button type="button" class="choice" data-letter="D">D. Voice only works on even-numbered VLANs</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Segmentation is control: separate VLANs let you apply separate policy and priority to voice and data.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 7</h2>
+<p>Call quality falls apart whenever a big file transfer runs. What is QoS on the node supposed to do about that?</p>
+<button type="button" class="choice" data-letter="A">A. Slow the voice traffic down so data can finish first</button>
+<button type="button" class="choice" data-letter="B">B. Mark voice traffic for priority handling so switches and routers forward it ahead of bulk data</button>
+<button type="button" class="choice" data-letter="C">C. Move the file transfer onto the voice VLAN</button>
+<button type="button" class="choice" data-letter="D">D. Encrypt voice twice so it is not delayed</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Voice is small but delay-sensitive; QoS gives it the front of the line so bulk transfers cannot starve it.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 8</h2>
+<p>A call connects and rings, but one side hears nothing. Signaling clearly worked. Where is the fault most likely?</p>
+<button type="button" class="choice" data-letter="A">A. The phone never registered with the call manager</button>
+<button type="button" class="choice" data-letter="B">B. The voice media path is blocked or misrouted in one direction, even though call setup got through</button>
+<button type="button" class="choice" data-letter="C">C. The TACLANE keys have expired</button>
+<button type="button" class="choice" data-letter="D">D. The voice VLAN has run out of addresses</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Ringing proves signaling; silence on one side means the actual voice stream (RTP) is not passing both ways.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 9</h2>
+<p>Traffic leaves the node over one path but the replies come back over a different one, and sessions keep dying at the firewall. Why?</p>
+<button type="button" class="choice" data-letter="A">A. The switch is forwarding the replies to the wrong VLAN</button>
+<button type="button" class="choice" data-letter="B">B. A stateful firewall only trusts replies it can match to a session it saw leave through it; an asymmetric path breaks that match</button>
+<button type="button" class="choice" data-letter="C">C. The TACLANE encrypts replies twice on the second path</button>
+<button type="button" class="choice" data-letter="D">D. GEO latency makes the firewall forget the sessions</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Stateful inspection assumes symmetry: out and back through the same firewall, or the return traffic looks like a stranger.</p>
+</article>
+
+<article class="q-card" data-correct="A">
+<h2>Question 10</h2>
+<p>After the TACLANE encrypts a full-size packet, the result is larger than the original and some traffic starts failing. What is the underlying issue?</p>
+<button type="button" class="choice" data-letter="A">A. Encryption adds overhead, so the packet can exceed the path MTU and get fragmented or dropped</button>
+<button type="button" class="choice" data-letter="B">B. The TACLANE changes the packet's destination address</button>
+<button type="button" class="choice" data-letter="C">C. The firewall counts encrypted packets twice</button>
+<button type="button" class="choice" data-letter="D">D. The switch lowers its MTU when it sees ciphertext</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Headers and padding add bytes; a packet that fit before encryption may not fit after.</p>
+</article>
+
+<article class="q-card" data-correct="A">
+<h2>Question 11</h2>
+<p>Both TACLANEs are cabled and up, interfaces show link, but no traffic passes between the enclaves at all. What is the first thing to suspect?</p>
+<button type="button" class="choice" data-letter="A">A. The two TACLANEs do not share matching key material, so they cannot build the encrypted tunnel</button>
+<button type="button" class="choice" data-letter="B">B. The voice VLAN is down</button>
+<button type="button" class="choice" data-letter="C">C. The far end's phones are unregistered</button>
+<button type="button" class="choice" data-letter="D">D. The firewall's default deny is logging too much</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> A TACLANE with the wrong key is a wall, not a door: link lights prove cabling, not trust.</p>
+</article>
+
+<article class="q-card" data-correct="C">
+<h2>Question 12</h2>
+<p>Users on your node can reach each other and the local servers, but nothing beyond the node. Voice between local phones works. What does what still works tell you?</p>
+<button type="button" class="choice" data-letter="A">A. The switch has failed</button>
+<button type="button" class="choice" data-letter="B">B. The fault is inside the enclave, before the router</button>
+<button type="button" class="choice" data-letter="C">C. Local switching, routing, and voice are healthy, so the fault sits on the egress path: the firewall's outbound policy, the TACLANE tunnel, or the transport beyond it</button>
+<button type="button" class="choice" data-letter="D">D. The call manager has failed</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Troubleshoot by boundary: everything that still works clears whole sections of the path at once.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 13</h2>
+<p>Why does the node keep device management on its own network (MGT VLAN 222, and the NDM laptop's inside/outside paths) instead of the user data network?</p>
+<button type="button" class="choice" data-letter="A">A. Management traffic is too large for the data VLAN</button>
+<button type="button" class="choice" data-letter="B">B. A separate management path keeps control of the devices off the network the users are on, and gives you a way in when the data path is the thing that is broken</button>
+<button type="button" class="choice" data-letter="C">C. The TACLANE cannot encrypt management traffic</button>
+<button type="button" class="choice" data-letter="D">D. Phones require the management VLAN to register</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> You cannot fix a network through a path that dies with it; management stays separate on purpose.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 14</h2>
+<p>Two firewall rules both match the same packet, and the first one denies it while a later one would allow it. What happens?</p>
+<button type="button" class="choice" data-letter="A">A. The allow wins because it is more specific</button>
+<button type="button" class="choice" data-letter="B">B. The first matching rule decides; rules below it are never reached for that packet</button>
+<button type="button" class="choice" data-letter="C">C. Both rules apply and the packet is forwarded but logged as denied</button>
+<button type="button" class="choice" data-letter="D">D. The firewall asks the TACLANE which rule to use</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Rule order is policy: a firewall reads top-down and stops at the first match.</p>
+</article>
+
+<article class="q-card" data-correct="B">
+<h2>Question 15</h2>
+<p>Voice calls over the GEO satellite hop sound noticeably worse than over the LEO hop, with talkers stepping on each other. Why?</p>
+<button type="button" class="choice" data-letter="A">A. GEO satellites cannot carry voice traffic</button>
+<button type="button" class="choice" data-letter="B">B. A GEO round trip adds roughly a quarter-second or more of delay each way, and that latency is what breaks the rhythm of a conversation</button>
+<button type="button" class="choice" data-letter="C">C. The TACLANE encrypts GEO traffic more slowly</button>
+<button type="button" class="choice" data-letter="D">D. GEO links drop every second voice packet by design</button>
+<p class="result" aria-live="polite"></p>
+<p class="point" hidden><strong>Point:</strong> Distance is delay: GEO sits about 36,000 km up, and no setting removes the travel time.</p>
+</article>
+
+</main>
+<script>
+var answered = 0;
+document.querySelectorAll('.q-card').forEach(function (card) {
+  var buttons = card.querySelectorAll('button.choice');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (card.classList.contains('answered')) return;
+      card.classList.add('answered');
+      var correct = card.getAttribute('data-correct');
+      var chosen = btn.getAttribute('data-letter');
+      buttons.forEach(function (b) {
+        b.disabled = true;
+        if (b.getAttribute('data-letter') === correct) b.classList.add('correct');
+      });
+      var result = card.querySelector('.result');
+      if (chosen === correct) {
+        result.textContent = 'Correct \u2014 ' + correct + ' is the answer.';
+      } else {
+        btn.classList.add('wrong');
+        result.textContent = 'Incorrect \u2014 the correct answer is ' + correct + '.';
+      }
+      card.querySelector('.point').hidden = false;
+      answered++;
+      document.getElementById('progress').textContent = 'Answered: ' + answered + ' of 15';
+    });
+  });
+});
+</script>
+</body>
+</html>
